@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+
+# Signing & Secrets
+keystore.properties
+*.jks
+*.keystore
+*.gpg
+*.asc
+*.p12
+*.pfx
+
+# Logs & Exports
+*.log
+captures/
+*.hprof
+.DS_Store
+Thumbs.db

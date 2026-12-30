@@ -1,0 +1,46 @@
+﻿
+===============================
+pre-study
+===============================
+I have a Dji OSMO 7(OM7) gimbal. The connected Pixel 6 is connecting with OM7 through bluetooth.
+You can find a OM7 related project at https://github.com/lochan28/om7-tracker
+Please build an apk, install on Pixel 6 to see if it works and see what it can do.
+
+===============================
+user requirements
+===============================
+I need your help to write a OM7 controller app.
+The user requirements are
+* connect/disconnect with OM7
+* buttons for users to control OM7 3-axis (x, y, z or raw, pitch, roll) position, re-center, portrait/landscape
+* also a joystick ui for users to control OM7 3-axis position
+* show current 3-axis position, if users adjust physical joystick to change the position. it should also show current 3-axis position
+* camera/video preview, tracking functions are needless
+* support Android only, write with Kotlin and modern Compose UI
+* first only support the English language
+* add log message for each main function for easy debug, write out log to a local file, 
+  user can open a log window to view the log message, 
+  users can share this log with app/device information via email for us to debug
+* The app name is "Om7Ctl". package name is "com.a0soft.gphone.om7ctl", current version is 0.0.1, refer to
+  another project's app/build.gradle.kts to see how we set version code with the version
+* You can find some OM2~OM7 related open source projects listed in References below
+* first come out a detailed system/function spec to Specification.md, don't write any code
+* write out a proper AGENTS.md for this project
+
+Ask me if you have any questions.
+
+===============================
+start implementation
+===============================
+excapsulate om7b related UI-independent APIs within in a single class to facilitate reuse across different projects.
+start scaffolding and implementing Om7Ctl app.
+
+===============================
+References
+===============================
+https://github.com/BlushTTV/om6-ble-protocol
+https://github.com/navinghimirex/om6-gimbal
+https://github.com/lochan28/om7-tracker
+https://github.com/alkersan/om-research
+https://github.com/Yiming-S/GimbalPaw
+https://sunbird-sameer.dhaatu.com/2026/12/controlling-dji-osmo-mobile-7-from-your.html

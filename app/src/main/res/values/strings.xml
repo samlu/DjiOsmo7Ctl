@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Om7Ctl</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_stop">STOP</string>
+    <string name="action_stop_cd">Emergency stop</string>
+    <string name="action_logs">Logs</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_open_app_settings">Open App Settings</string>
+
+    <!-- Connection States -->
+    <string name="conn_action_connect">Connect OM7</string>
+    <string name="conn_idle">Disconnected</string>
+    <string name="conn_scanning">Scanning…</string>
+    <string name="conn_connecting">Connecting…</string>
+    <string name="conn_setting_up">Setting up…</string>
+    <string name="conn_connected">Connected</string>
+    <string name="conn_disconnected">Disconnected</string>
+    <string name="conn_error">Error</string>
+    <string name="conn_battery_fmt">%1$d%%</string>
+    <string name="conn_battery_charging_fmt">%1$d%% ⚡</string>
+    <string name="conn_pill_desc_fmt">%1$s, %2$s</string>
+
+    <!-- Control Screen Banners -->
+    <string name="banner_disconnected">Connect to OM7 to enable controls</string>
+    <string name="banner_asleep">Gimbal in Standby — press M on OM7 to wake</string>
+    <string name="banner_physical_stick">Handle stick active</string>
+    <string name="banner_bt_off">Bluetooth off — enable Bluetooth to connect</string>
+    <string name="banner_refusing">Gimbal may be refusing connections — retrying</string>
+    <string name="banner_gimbal_lock">Gimbal-lock region (near ±90° pitch)</string>
+
+    <!-- Attitude HUD -->
+    <string name="hud_title">Gimbal Position</string>
+    <string name="hud_yaw_label">Pan</string>
+    <string name="hud_pitch_label">Tilt</string>
+    <string name="hud_roll_label">Roll</string>
+    <string name="hud_pan_joint_label">Handle Pan</string>
+    <string name="hud_rate_fmt">%1$.1f Hz</string>
+    <string name="hud_deg_fmt">%1$+.1f°</string>
+    <string name="hud_deg_unknown">--.-°</string>
+    <string name="hud_mount_portrait">Portrait</string>
+    <string name="hud_mount_landscape">Landscape</string>
+    <string name="hud_mount_standby">Standby</string>
+    <string name="hud_mount_unknown">Unknown</string>
+    <string name="hud_stick_idle">Idle</string>
+    <string name="hud_stick_fmt">X %1$+.0f%%  Y %2$+.0f%%</string>
+    <string name="hud_cmd_fmt">Speed P %1$+.0f · T %2$+.0f · R %3$+.0f °/s</string>
+
+    <!-- Quick Actions & Mode Toggle -->
+    <string name="action_recenter">Re-center</string>
+    <string name="action_set_home">Set Home</string>
+    <string name="action_go_home">Go Home</string>
+    <string name="home_saved_toast_fmt">Home saved: Pan %1$+.0f° · Tilt %2$+.0f° · Roll %3$+.0f°</string>
+    <string name="home_save_unavailable">Wait for gimbal position before setting Home</string>
+    <string name="action_orient_toggle">Orient: %1$s</string>
+    <string name="action_orient_portrait_landscape">Portrait / Landscape</string>
+    <string name="speed_slow">Slow</string>
+    <string name="speed_medium">Med</string>
+    <string name="speed_fast">Fast</string>
+    <string name="speed_preset_fmt">%1$s (%2$d°/s)</string>
+    <string name="mode_buttons">Buttons</string>
+    <string name="mode_joystick">Joystick</string>
+
+    <!-- Axis Buttons -->
+    <string name="btn_yaw_left">◀ Left</string>
+    <string name="btn_yaw_right">Right ▶</string>
+    <string name="btn_pitch_up">▲ Up</string>
+    <string name="btn_pitch_down">Down ▼</string>
+    <string name="btn_roll_ccw">↺ CCW</string>
+    <string name="btn_roll_cw">CW ↻</string>
+    <string name="btn_hold_action">Hold to move</string>
+    <string name="hint_experimental_required">Experimental — enable in Settings</string>
+    <string name="hint_orient_experimental">Experimental — enable in Settings or double-press the handle\'s Switch button</string>
+    <string name="hint_orient_fallback">OM7 ignored 04/3A — double-press Switch button or use ±90° Roll</string>
+    <string name="action_roll_ccw_90">Roll -90°</string>
+    <string name="action_roll_cw_90">Roll +90°</string>
+
+    <!-- Joystick Panel -->
+    <string name="joystick_yaw_pitch">Pan / Tilt Stick</string>
+    <string name="joystick_center_recenter_hint">Hold center to Re-center</string>
+    <string name="joystick_roll">Roll (↺ CCW / CW ↻)</string>
+    <string name="joystick_output_fmt">Pan %1$+.1f°/s · Tilt %2$+.1f°/s</string>
+    <string name="joystick_roll_output_fmt">Roll %1$+.1f°/s</string>
+
+    <!-- Persistent BLE Status Notification -->
+    <string name="notif_channel_name">OM7 Connection Status</string>
+    <string name="notif_channel_desc">Shows active DJI OM7 Bluetooth connection with Disconnect action</string>
+    <string name="notif_connecting_fmt">Connecting to %1$s…</string>
+    <string name="notif_setting_up_fmt">Setting up %1$s…</string>
+    <string name="notif_connected_fmt">Connected to %1$s</string>
+    <string name="notif_connected_batt_fmt">Connected to %1$s · %2$d%%</string>
+    <string name="notif_action_disconnect">Disconnect</string>
+
+    <!-- Operation Status -->
+    <string name="op_recentering">Re-centering… (pass %1$d)</string>
+    <string name="op_centered">Centered</string>
+    <string name="op_recenter_failed">Failed: did not converge</string>
+    <string name="op_moving_home">Moving to home… (pass %1$d)</string>
+    <string name="op_at_home">At home</string>
+    <string name="op_home_failed">Failed: could not reach home</string>
+    <string name="op_orienting">Changing orientation…</string>
+    <string name="op_stopped">Stopped</string>
+    <string name="op_cancelled">Cancelled</string>
+
+    <!-- Connect Bottom Sheet -->
+    <string name="connect_title">OM7 Connection</string>
+    <string name="connect_scan">Scan</string>
+    <string name="connect_stop_scan">Stop Scan</string>
+    <string name="connect_disconnect">Disconnect</string>
+    <string name="connect_forget">Forget</string>
+    <string name="connect_reconnect">Reconnect</string>
+    <string name="connect_ping">Ping (00/01)</string>
+    <string name="connect_ping_result_fmt">%1$s · %2$d ms</string>
+    <string name="connect_ping_failed">Ping failed / no ACK</string>
+    <string name="connect_saved_device">Saved Gimbal</string>
+    <string name="connect_nearby_devices">Nearby Devices</string>
+    <string name="connect_no_devices">No BLE devices found yet. Tap Scan with OM7 powered on.</string>
+    <string name="connect_badge_fff0">FFF0</string>
+    <string name="connect_rssi_fmt">%1$d dBm</string>
+    <string name="connect_unnamed">(no name)</string>
+    <string name="connect_perm_title">Bluetooth Permissions Needed</string>
+    <string name="connect_perm_rationale_modern">Allow Nearby devices (Bluetooth Scan &amp; Connect) to discover and control your DJI OM7.</string>
+    <string name="connect_perm_rationale_legacy">Allow Location permission (required by Android 9–11 for BLE scanning) to discover your DJI OM7.</string>
+    <string name="connect_grant_permissions">Grant Permissions</string>
+    <string name="connect_warn_mimo">Another app (likely DJI Mimo) is already connected to this OM7. Force-stop DJI Mimo if controls are ignored.</string>
+    <string name="connect_warn_bonded">OM7 is paired in Android Bluetooth settings. Unpair it if commands are ignored or reconnect stalls.</string>
+    <string name="connect_mtu_fmt">MTU %1$d</string>
+    <string name="connect_diag_fmt">RX %1$d · TX %2$d · CRC err %3$d · Write fail %4$d</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_control">Control</string>
+    <string name="settings_invert_yaw">Invert Left / Right (Pan)</string>
+    <string name="settings_invert_pitch">Invert Up / Down (Tilt)</string>
+    <string name="settings_invert_roll">Invert Roll (CW / CCW)</string>
+    <string name="settings_max_speed_fmt">Max Speed: %1$d°/s</string>
+    <string name="settings_section_link">Connection &amp; Display</string>
+    <string name="settings_auto_reconnect">Auto-reconnect on launch</string>
+    <string name="settings_keep_screen_on">Keep screen on while connected</string>
+    <string name="settings_section_safety">Safety &amp; Advanced</string>
+    <string name="settings_volume_down_stop">Volume-Down = STOP</string>
+    <string name="settings_volume_down_stop_desc">Off by default because the OM7 clamp can press side keys</string>
+    <string name="settings_experimental">Experimental commands</string>
+    <string name="settings_experimental_desc">Enables unverified Angle move (04/14) for debug bring-up. Resets OFF on launch.</string>
+    <string name="settings_bringup">Hardware Bring-Up</string>
+    <string name="settings_bringup_desc">Debug-only safe opcode probe screen</string>
+    <string name="settings_version_fmt">Om7Ctl v%1$s (%2$d)</string>
+
+    <!-- Log Viewer Screen -->
+    <string name="logs_title">Diagnostic Logs</string>
+    <string name="logs_share_email">Share via Email</string>
+    <string name="logs_clear">Clear Logs</string>
+    <string name="logs_verbosity">Verbosity</string>
+    <string name="logs_verbosity_standard">Standard (INFO)</string>
+    <string name="logs_verbosity_verbose">Verbose (DEBUG)</string>
+    <string name="logs_verbose_banner">Verbose DEBUG logging active (auto-resets in 30 min or next launch)</string>
+    <string name="logs_empty">No matching log entries.</string>
+    <string name="logs_jump_bottom">Jump to bottom</string>
+    <string name="logs_clear_title">Clear All Logs?</string>
+    <string name="logs_clear_body">This deletes the active log, rotated files, and crash.log from this device.</string>
+    <string name="logs_share_title">Share Diagnostic Logs</string>
+    <string name="logs_share_body">The ZIP bundle includes device info, crash.log (if present), and recent logs. Gimbal names and diagnostics may appear in the logs.</string>
+    <string name="logs_share_include_mac">Include full MAC address</string>
+    <string name="logs_share_export_failed">Failed to build log archive</string>
+    <string name="logs_share_no_app">No email or share app available</string>
+    <string name="logs_filter_all">ALL</string>
+    <string name="logs_filter_info">INFO</string>
+    <string name="logs_filter_warn">WARN</string>
+    <string name="logs_filter_error">ERROR</string>
+
+    <!-- Debug Bring-Up Screen -->
+    <string name="bringup_title">Hardware Bring-Up (Debug)</string>
+    <string name="bringup_warning">Mount phone securely and clear obstructions. Each probe moves ≤ 10°/s for ≤ 600 ms. Requires Experimental commands ON.</string>
+    <string name="bringup_probe_roll_cw">Probe Roll +10°/s (500 ms)</string>
+    <string name="bringup_probe_roll_ccw">Probe Roll -10°/s (500 ms)</string>
+    <string name="bringup_probe_orient_portrait">Probe 04/3A Portrait (900)</string>
+    <string name="bringup_probe_orient_landscape">Probe 04/3A Landscape (0)</string>
+    <string name="bringup_probe_angle_rel">Probe 04/14 Rel Yaw +5° (0.6 s)</string>
+    <string name="bringup_confirm_title">Confirm Hardware Probe</string>
+    <string name="bringup_confirm_body_fmt">Execute \"%1$s\" on the connected OM7? Keep hands clear and ready to press STOP.</string>
+    <string name="bringup_results_title">Probe Log</string>
+    <string name="bringup_result_header_fmt">%1$s (sent=%2$s, ack=%3$s)</string>
+    <string name="bringup_no_results">No probes run yet.</string>
+</resources>

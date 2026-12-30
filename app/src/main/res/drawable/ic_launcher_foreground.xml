@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Upper pan-arc orbit (vibrant sky-blue / cyan) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M34,31 C40,25 47,22 54,22 C61,22 68,25 74,31"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="74"
+                android:endY="31"
+                android:startX="34"
+                android:startY="31"
+                android:type="linear">
+                <item
+                    android:color="#FF06B6D4"
+                    android:offset="0" />
+                <item
+                    android:color="#FF2563EB"
+                    android:offset="0.5" />
+                <item
+                    android:color="#FF7C3AED"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Orbit arrow tips -->
+    <path
+        android:fillColor="#FF7C3AED"
+        android:pathData="M75.8,32.7 L70.0,31.3 L74.0,27.3 Z" />
+    <path
+        android:fillColor="#FF06B6D4"
+        android:pathData="M32.2,32.7 L34.0,27.3 L38.0,31.3 Z" />
+
+    <!-- Gimbal C-arm / L-yoke behind phone (vibrant violet-blue to cyan) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,65 C68,65 76,58 76,47 L76,44"
+        android:strokeWidth="5.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="76"
+                android:endY="44"
+                android:startX="54"
+                android:startY="65"
+                android:type="linear">
+                <item
+                    android:color="#FF2563EB"
+                    android:offset="0" />
+                <item
+                    android:color="#FF6366F1"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF06B6D4"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft highlight ridge along the C-arm -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,65 C68,65 76,58 76,47 L76,44"
+        android:strokeAlpha="0.5"
+        android:strokeColor="#FFA5F3FC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- Right roll motor hub -->
+    <path
+        android:fillColor="#FF4F46E5"
+        android:pathData="M76,40 A5.5,5.5 0 1,1 75.99,40 Z"
+        android:strokeColor="#FF312E81"
+        android:strokeWidth="1.1" />
+    <path
+        android:fillColor="#FF22D3EE"
+        android:pathData="M76,43.5 A2,2 0 1,1 75.99,43.5 Z" />
+
+    <!-- Handle base neck -->
+    <path
+        android:fillColor="#FF1D4ED8"
+        android:pathData="M49,61 h10 v6 h-10 z" />
+
+    <!-- Ergonomic gimbal handle grip (rich blue-to-indigo gradient) -->
+    <path
+        android:pathData="M47,65 C47,63.3 48.3,62 50,62 L58,62 C59.7,62 61,63.3 61,65 L59.4,81 C59.2,82.7 57.8,84 56.1,84 L51.9,84 C50.2,84 48.8,82.7 48.6,81 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="61"
+                android:endY="84"
+                android:startX="47"
+                android:startY="62"
+                android:type="linear">
+                <item
+                    android:color="#FF3B82F6"
+                    android:offset="0" />
+                <item
+                    android:color="#FF2563EB"
+                    android:offset="0.5" />
+                <item
+                    android:color="#FF1E3A8A"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Handle left edge rim highlight -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M50,64.5 L51.3,80.5"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFBAE6FD"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+    <!-- Mini thumbstick on handle (amber accent) -->
+    <path
+        android:fillColor="#FF1E293B"
+        android:pathData="M54,67.5 A3,3 0 1,1 53.99,67.5 Z"
+        android:strokeColor="#FF93C5FD"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#FFF59E0B"
+        android:pathData="M54,69.2 A1.35,1.35 0 1,1 53.99,69.2 Z" />
+    <!-- Vibrant emerald power/status LED dot -->
+    <path
+        android:fillColor="#FF10B981"
+        android:pathData="M54,76.8 A1.45,1.45 0 1,1 53.99,76.8 Z" />
+
+    <!-- Mounted smartphone body (bold cobalt-to-indigo frame for crisp contrast on white) -->
+    <path
+        android:pathData="M36,36 L68,36 C70.8,36 73,38.2 73,41 L73,53 C73,55.8 70.8,58 68,58 L36,58 C33.2,58 31,55.8 31,53 L31,41 C31,38.2 33.2,36 36,36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="73"
+                android:endY="58"
+                android:startX="31"
+                android:startY="36"
+                android:type="linear">
+                <item
+                    android:color="#FF0EA5E9"
+                    android:offset="0" />
+                <item
+                    android:color="#FF2563EB"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF4F46E5"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Phone inner viewfinder screen (rich ocean-teal gradient) -->
+    <path
+        android:pathData="M36.5,38.8 L67.5,38.8 C69,38.8 70.2,40 70.2,41.5 L70.2,52.5 C70.2,54 69,55.2 67.5,55.2 L36.5,55.2 C35,55.2 33.8,54 33.8,52.5 L33.8,41.5 C33.8,40 35,38.8 36.5,38.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="70.2"
+                android:endY="55.2"
+                android:startX="33.8"
+                android:startY="38.8"
+                android:type="linear">
+                <item
+                    android:color="#FF0F172A"
+                    android:offset="0" />
+                <item
+                    android:color="#FF0C4A6E"
+                    android:offset="0.65" />
+                <item
+                    android:color="#FF0D9488"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Stabilization horizon line -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M39,47 L46.8,47 M57.2,47 L65,47"
+        android:strokeColor="#FF38BDF8"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.1" />
+    <!-- Center gimbal reticle ring (emerald glow) -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M52,43 A4,4 0 1,1 51.99,43 Z"
+        android:strokeColor="#FF34D399"
+        android:strokeWidth="2.1" />
+    <!-- Center pivot dot (vivid coral-orange pop) -->
+    <path
+        android:fillColor="#FFF97316"
+        android:pathData="M52,45.3 A1.7,1.7 0 1,1 51.99,45.3 Z" />
+
+    <!-- Top & bottom clamp jaws gripping the phone -->
+    <path
+        android:fillColor="#FF1E293B"
+        android:pathData="M49,33.5 L55,33.5 C56.1,33.5 57,34.4 57,35.5 L57,37.2 L47,37.2 L47,35.5 C47,34.4 47.9,33.5 49,33.5 Z" />
+    <path
+        android:fillColor="#FF1E293B"
+        android:pathData="M47,56.8 L57,56.8 L57,59 C57,60.1 56.1,61 55,61 L49,61 C47.9,61 47,60.1 47,59 Z" />
+</vector>
