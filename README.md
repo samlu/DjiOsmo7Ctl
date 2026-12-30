@@ -10,7 +10,7 @@ Lightweight Android controller for the **DJI Osmo Mobile 7 (OM7)** gimbal over B
 
 ### Live Demo Video
 
-https://github.com/samlu/DjiOsmo7Ctl/releases/download/v1.0.0/LiveDemo.mp4
+https://github.com/user-attachments/assets/b18b5d93-e2d8-45ca-82b6-3a5203377c47
 
 ## Highlights
 - **Standalone Library Module (`:om7lib`)**: All UI-independent BLE, DUML protocol, safety-gate, telemetry, and 3-axis control APIs live in the `:om7lib` Gradle library module (`io.github.samlu:om7lib:1.0.0`) behind the single public facade class `Om7Gimbal`, ready for direct AAR/Maven reuse (including `testFixtures` with `FakeGimbal`).
