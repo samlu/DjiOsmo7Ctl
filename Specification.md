@@ -26,8 +26,8 @@
 |---|---|
 | **App Name** | `Om7Ctl` |
 | **Application ID / Package** | `com.a0soft.gphone.om7ctl` |
-| **Current Version Name** | `1.0.0` |
-| **Computed `versionCode`** | `100000099` (via `computeAndValidateVersionCode("1.0.0")`) |
+| **Current Version Name** | `1.0.1` |
+| **Computed `versionCode`** | `100000199` (via `computeAndValidateVersionCode("1.0.1")`) |
 | **Minimum SDK (`minSdk`)** | `28` (Android 9 Pie) |
 | **Target SDK (`targetSdk`)** | `37` (Android 17) |
 | **Compile SDK (`compileSdk`)** | `37` (minor API level `1`) — `AGP 9.5.3`, `Kotlin 2.5.0`, `compose-bom:2026.12.00`; with AGP 9 use built-in Kotlin (no separate `kotlin-android` plugin) |
