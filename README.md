@@ -9,7 +9,7 @@ Lightweight Android controller for the **DJI Osmo Mobile 7 (OM7)** gimbal over B
 | <img src="docs/media/Screenshot_port.png" alt="Om7Ctl Portrait" width="220" /> | <img src="docs/media/Screenshot_land.png" alt="Om7Ctl Landscape" width="360" /> | <video src="https://github.com/user-attachments/assets/b18b5d93-e2d8-45ca-82b6-3a5203377c47" controls></video> |
 
 ## Highlights
-- **Standalone Library Module (`:om7lib`)**: All UI-independent BLE, DUML protocol, safety-gate, telemetry, and 3-axis control APIs live in the `:om7lib` Gradle library module (`io.github.samlu:om7lib:1.0.0`) behind the single public facade class `Om7Gimbal`, ready for direct AAR/Maven reuse (including `testFixtures` with `FakeGimbal`).
+- **Standalone Library Module (`:om7lib`)**: All UI-independent BLE, DUML protocol, safety-gate, telemetry, and 3-axis control APIs live in the `:om7lib` Gradle library module (`io.github.samlu:om7lib:1.0.1`) behind the single public facade class `Om7Gimbal`, ready for direct AAR/Maven reuse (including `testFixtures` with `FakeGimbal`).
 - **3-Axis Controls**: Compact single-screen layout with press-and-hold + tap-nudge buttons, multi-touch 2D Pan/Tilt thumbstick (hold center `600 ms` to Re-center) + spring-return Roll rocker (selected Buttons/Joystick tab persisted), **Re-center**, **Portrait/Landscape**, and persistent **Set Home / Go Home** (handle-relative pose saved in DataStore).
 - **Live Telemetry HUD**: Compact icon + text 3-axis readout (**Pan / Tilt / Roll**) from `04/05` (`1 Hz`), **Handle Pan (`b8`)**, mount/standby state (`04/27`), battery (`05/06`), and real-time physical handle joystick indicator (`04/57`).
 - **Persistent BLE Status Notification**: Ongoing notification while connecting/connected with a quick **Disconnect** action button.
@@ -23,9 +23,9 @@ Add the dependency from Maven Central (`mavenCentral()` is enabled by default in
 ```kotlin
 // In your consumer app's build.gradle.kts:
 dependencies {
-    implementation("io.github.samlu:om7lib:1.0.0")
+    implementation("io.github.samlu:om7lib:1.0.1")
     // Optional deterministic JVM test fake:
-    testImplementation(testFixtures("io.github.samlu:om7lib:1.0.0"))
+    testImplementation(testFixtures("io.github.samlu:om7lib:1.0.1"))
 }
 ```
 

@@ -334,3 +334,71 @@ class BleSessionGuard {
         const val CONNECT_TIMEOUT_MS = 15_000L
     }
 }
+
+/**
+ * Tracks recent clean self-initiated GATT closes so Android's lingering OS-level LE ACL
+ * teardown (~2–6 s) does not trigger false-positive `sharedWithOtherApp` ("DJI Mimo") warnings
+ * when reconnecting shortly after our own disconnect or background pause.
+ */
+internal class SelfDisconnectTracker(
+    private val graceMs: Long = DEFAULT_GRACE_MS,
+) {
+    private var lastAddress: String? = null
+    private var lastElapsedMs: Long = Long.MIN_VALUE
+
+    /**
+     * Records a self-initiated GATT teardown when our session held a clean (non-shared) OS link.
+     * Sessions already flagged [wasSharedWithOtherApp] clear any prior grace entry; sessions that
+     * never reached `SETTING_UP`/`CONNECTED` are ignored so real third-party conflicts stay visible.
+     */
+    fun recordSelfDisconnect(
+        address: String?,
+        hadActiveOsLink: Boolean,
+        wasSharedWithOtherApp: Boolean,
+        nowElapsedMs: Long,
+    ) {
+        if (wasSharedWithOtherApp) {
+            clear()
+            return
+        }
+        if (address != null && hadActiveOsLink) {
+            lastAddress = address
+            lastElapsedMs = nowElapsedMs
+        }
+    }
+
+    fun clear() {
+        lastAddress = null
+        lastElapsedMs = Long.MIN_VALUE
+    }
+
+    /**
+     * Evaluates whether [rawShared] from `BluetoothManager.getConnectedDevices(GATT)` indicates
+     * a third-party app (`true`) or our own lingering ACL teardown (`false`).
+     */
+    fun isSharedWithOtherApp(address: String, rawShared: Boolean, nowElapsedMs: Long): Boolean {
+        if (!rawShared) {
+            // OS confirmed no lingering ACL exists for this device; clear any stale grace window.
+            if (lastAddress != null && lastAddress.equals(address, ignoreCase = true)) {
+                clear()
+            }
+            return false
+        }
+        val prevAddr = lastAddress
+        val prevMs = lastElapsedMs
+        if (prevAddr != null &&
+            prevAddr.equals(address, ignoreCase = true) &&
+            prevMs != Long.MIN_VALUE
+        ) {
+            val elapsed = nowElapsedMs - prevMs
+            if (elapsed in 0L until graceMs) {
+                return false
+            }
+        }
+        return true
+    }
+
+    companion object {
+        const val DEFAULT_GRACE_MS = 10_000L
+    }
+}

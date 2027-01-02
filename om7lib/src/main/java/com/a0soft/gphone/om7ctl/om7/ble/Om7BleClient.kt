@@ -63,6 +63,7 @@ class Om7BleClient(
 
     private val sessionGuard = BleSessionGuard()
     private val reconnectPolicy = ReconnectPolicy()
+    private val selfDisconnectTracker = SelfDisconnectTracker()
 
     private val _connectionInfo = MutableStateFlow(ConnectionInfo())
     override val connectionInfo: StateFlow<ConnectionInfo> = _connectionInfo.asStateFlow()
@@ -280,9 +281,10 @@ class Om7BleClient(
         stopScanInternal()
         sessionGuard.nextEpoch()
         writeQueue.clear()
-        closeGattInternal()
+        closeGattInternal(recordSelfDisconnect = !forget)
         reconnectPolicy.reset()
         if (forget) {
+            selfDisconnectTracker.clear()
             targetAddress = null
             targetName = null
         }
@@ -330,17 +332,27 @@ class Om7BleClient(
             return
         }
 
-        closeGattInternal()
+        closeGattInternal(recordSelfDisconnect = true)
         writeQueue.clear()
         val epoch = sessionGuard.nextEpoch()
 
-        val shared = try {
-            manager?.getConnectedDevices(BluetoothProfile.GATT)?.any { it.address == address } == true
+        val nowElapsed = SystemClock.elapsedRealtime()
+        val rawShared = try {
+            manager?.getConnectedDevices(BluetoothProfile.GATT)
+                ?.any { it.address.equals(address, ignoreCase = true) } == true
         } catch (e: SecurityException) {
             logger.w(TAG, "SecurityException checking connected GATT devices: ${e.message}")
             false
         } catch (_: Exception) {
             false
+        }
+        val shared = selfDisconnectTracker.isSharedWithOtherApp(
+            address = address,
+            rawShared = rawShared,
+            nowElapsedMs = nowElapsed,
+        )
+        if (rawShared && !shared) {
+            logger.d(TAG, "Ignoring lingering GATT entry for $address during self-disconnect grace window")
         }
 
         val bonded = try {
@@ -414,7 +426,7 @@ class Om7BleClient(
         if (state == ConnectionState.CONNECTING || state == ConnectionState.SETTING_UP) {
             logger.w(TAG, "Connect timeout (${BleSessionGuard.CONNECT_TIMEOUT_MS}ms)")
             sessionGuard.nextEpoch()
-            closeGattInternal()
+            closeGattInternal(recordSelfDisconnect = true)
             scheduleReconnect("Connect timeout")
         }
     }
@@ -521,7 +533,7 @@ class Om7BleClient(
         handler.removeCallbacks(mtuTimeoutRunnable)
         sessionGuard.nextEpoch()
         writeQueue.clear()
-        closeGattInternal()
+        closeGattInternal(recordSelfDisconnect = true)
         reconnectPolicy.reset()
         _connectionInfo.value = ConnectionInfo(
             state = ConnectionState.DISCONNECTED,
@@ -548,7 +560,8 @@ class Om7BleClient(
                 handler.removeCallbacks(connectTimeoutRunnable)
                 handler.removeCallbacks(mtuTimeoutRunnable)
                 writeQueue.clear()
-                closeGattInternal()
+                closeGattInternal(recordSelfDisconnect = false)
+                selfDisconnectTracker.clear()
                 _connectionInfo.update {
                     it.copy(
                         state = ConnectionState.DISCONNECTED,
@@ -577,7 +590,8 @@ class Om7BleClient(
             handler.removeCallbacks(connectTimeoutRunnable)
             handler.removeCallbacks(mtuTimeoutRunnable)
             writeQueue.clear()
-            closeGattInternal()
+            closeGattInternal(recordSelfDisconnect = false)
+            selfDisconnectTracker.clear()
             _connectionInfo.update {
                 it.copy(state = ConnectionState.ERROR, message = "Bluetooth permission revoked")
             }
@@ -638,7 +652,8 @@ class Om7BleClient(
             stopScanInternal()
             sessionGuard.nextEpoch()
             writeQueue.clear()
-            closeGattInternal()
+            closeGattInternal(recordSelfDisconnect = false)
+            selfDisconnectTracker.clear()
             handler.removeCallbacksAndMessages(null)
             thread.quitSafely()
         }
@@ -685,7 +700,7 @@ class Om7BleClient(
                     handler.removeCallbacks(mtuTimeoutRunnable)
                     sessionGuard.nextEpoch()
                     writeQueue.clear()
-                    closeGattInternal()
+                    closeGattInternal(recordSelfDisconnect = false)
                     if (!userDisconnected && !quietPaused) {
                         scheduleReconnect("Link lost (status=$status)")
                     } else {
@@ -730,7 +745,7 @@ class Om7BleClient(
                 handler.removeCallbacks(mtuTimeoutRunnable)
                 sessionGuard.nextEpoch()
                 writeQueue.clear()
-                closeGattInternal()
+                closeGattInternal(recordSelfDisconnect = true)
                 updateState(ConnectionState.ERROR, "Device does not expose OM7 FFF0 service")
                 return
             }
@@ -801,7 +816,7 @@ class Om7BleClient(
         handler.removeCallbacks(mtuTimeoutRunnable)
         sessionGuard.nextEpoch()
         writeQueue.clear()
-        closeGattInternal()
+        closeGattInternal(recordSelfDisconnect = true)
         scheduleReconnect(reason)
     }
 
@@ -860,8 +875,19 @@ class Om7BleClient(
         false
     }
 
-    private fun closeGattInternal() {
+    private fun closeGattInternal(recordSelfDisconnect: Boolean = false) {
         val g = gatt
+        if (g != null && recordSelfDisconnect) {
+            val prevInfo = _connectionInfo.value
+            val closingAddr = prevInfo.address ?: targetAddress
+            val hadActiveOsLink = prevInfo.isConnected || prevInfo.state == ConnectionState.SETTING_UP
+            selfDisconnectTracker.recordSelfDisconnect(
+                address = closingAddr,
+                hadActiveOsLink = hadActiveOsLink,
+                wasSharedWithOtherApp = prevInfo.sharedWithOtherApp,
+                nowElapsedMs = SystemClock.elapsedRealtime(),
+            )
+        }
         gatt = null
         notifyChar = null
         writeChar = null

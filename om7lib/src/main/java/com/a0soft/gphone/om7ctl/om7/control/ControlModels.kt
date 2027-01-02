@@ -33,7 +33,13 @@ enum class MountState {
     STANDBY,
 }
 
-/** Current BLE link information exposed by [com.a0soft.gphone.om7ctl.om7.Om7Gimbal]. */
+/**
+ * Current BLE link information exposed by [com.a0soft.gphone.om7ctl.om7.Om7Gimbal].
+ *
+ * Note: [sharedWithOtherApp] is a best-effort heuristic based on system-wide
+ * `BluetoothManager.getConnectedDevices(GATT)` (Android does not expose the owning client UID),
+ * filtered against recent self-initiated disconnects to avoid false positives during ACL teardown.
+ */
 data class ConnectionInfo(
     val state: ConnectionState = ConnectionState.IDLE,
     val address: String? = null,

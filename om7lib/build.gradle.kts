@@ -9,7 +9,7 @@ plugins {
 
 val libGroup = "io.github.samlu"
 val libArtifactId = "om7lib"
-val libVersion = "1.0.0"
+val libVersion = "1.0.1"
 
 group = libGroup
 version = libVersion

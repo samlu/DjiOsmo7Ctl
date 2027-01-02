@@ -238,4 +238,45 @@ class Om7BleStateMachineTest {
         assertEquals(10_000L, blocked.delayMs)
         assertFalse("Cooldown should suppress scan even at >= 10s delay", blocked.useScan)
     }
+
+    @Test
+    fun selfDisconnectTrackerSuppressesLingeringAclWithoutMaskingRealThirdParty() {
+        val addr = "AA:BB:CC:11:22:33"
+        val tracker = SelfDisconnectTracker(graceMs = 10_000L)
+
+        // 1. Cold connect with rawShared=true (and now=0L sentinel safety) -> real third-party detected.
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 0L))
+
+        // 2. Clean self-disconnect from active OS link -> reconnect after 2.5 s suppresses false positive.
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = true, wasSharedWithOtherApp = false, nowElapsedMs = 5_000L)
+        assertFalse(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 7_500L))
+        // Case-insensitive address match works too.
+        assertFalse(tracker.isSharedWithOtherApp(addr.lowercase(), rawShared = true, nowElapsedMs = 14_999L))
+
+        // 3. Different device address within grace window -> NOT suppressed.
+        assertTrue(tracker.isSharedWithOtherApp("11:22:33:44:55:66", rawShared = true, nowElapsedMs = 7_500L))
+
+        // 4. Grace window expired (>= 10 s) -> reported as shared again.
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 15_000L))
+
+        // 5. Prior session already flagged sharedWithOtherApp=true clears grace and does not suppress.
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = true, wasSharedWithOtherApp = false, nowElapsedMs = 20_000L)
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = true, wasSharedWithOtherApp = true, nowElapsedMs = 21_000L)
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 22_000L))
+
+        // 6. Disconnect while never connected on OS level (hadActiveOsLink=false, e.g. CONNECTING timeout) does not suppress.
+        tracker.clear()
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = false, wasSharedWithOtherApp = false, nowElapsedMs = 30_000L)
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 32_000L))
+
+        // 7. Once OS confirms rawShared=false, stale grace is cleared so a subsequent third-party grab is detected.
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = true, wasSharedWithOtherApp = false, nowElapsedMs = 40_000L)
+        assertFalse(tracker.isSharedWithOtherApp(addr, rawShared = false, nowElapsedMs = 41_000L))
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 42_000L))
+
+        // 8. Forget (clear) clears self-disconnect grace immediately.
+        tracker.recordSelfDisconnect(addr, hadActiveOsLink = true, wasSharedWithOtherApp = false, nowElapsedMs = 50_000L)
+        tracker.clear()
+        assertTrue(tracker.isSharedWithOtherApp(addr, rawShared = true, nowElapsedMs = 52_000L))
+    }
 }
